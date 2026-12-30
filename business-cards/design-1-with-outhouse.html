@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Green Garden Construction Ltd — Business Card Sample with Outhouse Building</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-mint: #e4f0e6;
+      --forest: #173a27;
+      --forest-mid: #28593c;
+      --sage: #cfe5d4;
+      --gold: #d4aa3c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px 12px 28px;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #eff3f0;
+      color: var(--forest);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(23, 58, 39, 0.08);
+      border: 1px solid rgba(23, 58, 39, 0.1);
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--forest);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.is-active {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .card-stage {
+      width: 100%;
+      max-width: 780px;
+    }
+
+    .card-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #4f6758;
+      margin: 0 0 8px 4px;
+    }
+
+    /* Business Card Front Canvas (16:9 / 3.5x2 print feel) */
+    .biz-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.4;
+      background: var(--bg-mint);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 42, 27, 0.16);
+      border: 1px solid rgba(23, 58, 39, 0.09);
+      padding: 3.2% 4% 3.5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .biz-card__bg-leaves {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.55;
+    }
+
+    .biz-card__logo {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: center;
+      margin-bottom: 1%;
+    }
+
+    .biz-card__logo img {
+      height: clamp(52px, 14.5vw, 118px);
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    /* 3 + 2 Staggered Layout */
+    .badges-wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(6px, 1.5vw, 14px);
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+
+    .badges-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(10px, 3.2vw, 34px);
+      width: 100%;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: clamp(74px, 17vw, 138px);
+    }
+
+    .badge-circle {
+      width: clamp(62px, 13.5vw, 108px);
+      height: clamp(62px, 13.5vw, 108px);
+      display: block;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .badge-circle img,
+    .badge-circle svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .badge-title {
+      margin-top: clamp(3px, 0.7vw, 6px);
+      font-size: clamp(0.56rem, 1.55vw, 0.88rem);
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--forest);
+      letter-spacing: -0.01em;
+    }
+
+    .badge-new-pill {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: var(--forest);
+      font-size: clamp(0.45rem, 1vw, 0.62rem);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* Single-Row 5-Across Variant */
+    .biz-card.layout-single .badges-wrap {
+      flex-direction: row;
+      gap: clamp(6px, 1.4vw, 14px);
+    }
+
+    .biz-card.layout-single .badges-row {
+      display: contents;
+    }
+
+    .biz-card.layout-single .badge-item {
+      width: 19%;
+    }
+
+    .biz-card.layout-single .badge-circle {
+      width: clamp(54px, 12.2vw, 108px);
+      height: clamp(54px, 12.2vw, 108px);
+    }
+
+    /* Back Card Layout */
+    .biz-back {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9.4;
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 18px 42px rgba(15, 42, 27, 0.16);
+      border: 1px solid rgba(23, 58, 39, 0.09);
+      padding: 3.4% 4.2% 3.4%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .back-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .back-brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1.4vw, 12px);
+    }
+
+    .back-brand__mark {
+      width: clamp(32px, 6.5vw, 54px);
+      height: clamp(32px, 6.5vw, 54px);
+    }
+
+    .back-brand__title {
+      font-size: clamp(0.85rem, 2.3vw, 1.45rem);
+      font-weight: 800;
+      line-height: 1.02;
+      color: var(--forest);
+    }
+
+    .back-brand__sub {
+      font-size: clamp(0.48rem, 1.15vw, 0.74rem);
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--forest-mid);
+    }
+
+    .back-wave {
+      background: linear-gradient(90deg, #dff0e3 0%, #cce5d3 55%, #dff0e3 100%);
+      border-radius: 999px;
+      padding: clamp(4px, 1vw, 8px) clamp(10px, 2vw, 18px);
+      text-align: center;
+      font-size: clamp(0.5rem, 1.35vw, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--forest);
+    }
+
+    .back-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: clamp(12px, 3vw, 28px);
+      align-items: end;
+    }
+
+    .ribbon-head {
+      display: inline-block;
+      background: var(--forest);
+      color: #ffffff;
+      font-size: clamp(0.54rem, 1.35vw, 0.86rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: clamp(3px, 0.65vw, 6px) clamp(12px, 2.4vw, 22px) clamp(3px, 0.65vw, 6px) clamp(8px, 1.5vw, 14px);
+      clip-path: polygon(0 0, 92% 0, 100% 50%, 92% 100%, 0 100%);
+      margin-bottom: clamp(5px, 1vw, 10px);
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: clamp(2px, 0.55vw, 5px);
+      font-size: clamp(0.52rem, 1.35vw, 0.84rem);
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .service-list li::before {
+      content: "✦ ";
+      color: var(--gold);
+    }
+
+    .prop-line {
+      margin-top: clamp(5px, 1vw, 9px);
+      padding-top: clamp(4px, 0.8vw, 7px);
+      border-top: 1px solid #d5e2d8;
+      font-size: clamp(0.48rem, 1.2vw, 0.78rem);
+      font-weight: 700;
+      color: #365242;
+    }
+
+    .areas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2px, 0.5vw, 5px) 8px;
+      font-size: clamp(0.54rem, 1.35vw, 0.84rem);
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: clamp(8px, 1.8vw, 16px);
+    }
+
+    .back-cta {
+      display: flex;
+      align-items: center;
+      gap: clamp(6px, 1.4vw, 12px);
+      flex-wrap: nowrap;
+    }
+
+    .book-pill {
+      background: var(--forest);
+      color: #ffffff;
+      font-size: clamp(0.46rem, 1.15vw, 0.74rem);
+      font-weight: 800;
+      line-height: 1.05;
+      padding: clamp(4px, 0.8vw, 7px) clamp(8px, 1.4vw, 12px);
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .book-pill span {
+      color: var(--gold);
+      font-size: 1.2em;
+    }
+
+    .contact-stack {
+      line-height: 1.15;
+    }
+
+    .contact-phone {
+      font-size: clamp(0.68rem, 1.8vw, 1.15rem);
+      font-weight: 800;
+      color: var(--forest);
+    }
+
+    .contact-web {
+      font-size: clamp(0.5rem, 1.25vw, 0.8rem);
+      font-weight: 800;
+      color: var(--forest-mid);
+    }
+
+    .note {
+      max-width: 780px;
+      font-size: 0.82rem;
+      color: #465a4e;
+      text-align: center;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar" role="tablist" aria-label="Card layout options">
+    <button type="button" class="tab-btn is-active" data-layout="staggered">Front: 3 + 2 Layout (Recommended)</button>
+    <button type="button" class="tab-btn" data-layout="single">Front: 5-in-a-Row Layout</button>
+  </div>
+
+  <!-- FRONT CARD -->
+  <div class="card-stage">
+    <div class="card-label">Front Side — With New "Outhouse Building" Badge</div>
+    <div class="biz-card" id="frontCard">
+      <!-- Subtle decorative botanical corners & gold stars -->
+      <svg class="biz-card__bg-leaves" viewBox="0 0 800 470" preserveAspectRatio="none" aria-hidden="true">
+        <g fill="#f6fbf7">
+          <ellipse cx="45" cy="180" rx="52" ry="18" transform="rotate(-38 45 180)" />
+          <ellipse cx="95" cy="130" rx="44" ry="15" transform="rotate(-55 95 130)" />
+          <ellipse cx="755" cy="180" rx="52" ry="18" transform="rotate(38 755 180)" />
+          <ellipse cx="705" cy="130" rx="44" ry="15" transform="rotate(55 705 130)" />
+          <ellipse cx="165" cy="450" rx="46" ry="15" transform="rotate(28 165 450)" />
+          <ellipse cx="640" cy="445" rx="46" ry="15" transform="rotate(-28 640 445)" />
+        </g>
+        <g fill="#d4aa3c">
+          <path d="M36 62l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+          <path d="M752 54l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" />
+          <path d="M770 112l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" />
+          <path d="M46 218l2.5 5 5 2.5-5 2.5-2.5 5-2.5-5-5-2.5 5-2.5z" />
+          <path d="M760 398l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+        </g>
+      </svg>
+
+      <div class="biz-card__logo">
+        <img src="./badges/logo-top.jpg" alt="Green Garden Construction Ltd" />
+      </div>
+
+      <div class="badges-wrap">
+        <div class="badges-row">
+          <div class="badge-item">
+            <span class="badge-circle">
+              <img src="./badges/badge-fencing.jpg" alt="Fencing Installation illustration" />
+            </span>
+            <span class="badge-title">Fencing<br />Installation</span>
+          </div>
+
+          <div class="badge-item">
+            <span class="badge-circle">
+              <img src="./badges/badge-paving.jpg" alt="Slabbing and Paving illustration" />
+            </span>
+            <span class="badge-title">Slabbing &amp;<br />Paving</span>
+          </div>
+
+          <div class="badge-item">
+            <span class="badge-circle">
+              <img src="./badges/badge-concrete.jpg" alt="Concrete Work illustration" />
+            </span>
+            <span class="badge-title">Concrete<br />Work</span>
+          </div>
+        </div>
+
+        <div class="badges-row">
+          <div class="badge-item">
+            <span class="badge-circle">
+              <img src="./badges/badge-garden.jpg" alt="Tree Trimming and Garden Care illustration" />
+            </span>
+            <span class="badge-title">Tree Trimming<br />&amp; Garden Care</span>
+          </div>
+
+          <!-- NEW 5TH BADGE: OUTHOUSE BUILDING (Custom Matched Flat-Vector Illustration) -->
+          <div class="badge-item">
+            <span class="badge-circle">
+              <svg viewBox="0 0 264 264" role="img" aria-label="Outhouse Building illustration">
+                <defs>
+                  <clipPath id="outhouseClip">
+                    <circle cx="132" cy="132" r="102" />
+                  </clipPath>
+                </defs>
+                <!-- Matching 20-lobe scalloped dark-forest outer seal -->
+                <g fill="#173a27">
+                  <circle cx="132" cy="132" r="118" />
+                  <circle cx="132" cy="14" r="15" />
+                  <circle cx="168.5" cy="19.8" r="15" />
+                  <circle cx="201.4" cy="36.5" r="15" />
+                  <circle cx="227.5" cy="62.6" r="15" />
+                  <circle cx="244.2" cy="95.5" r="15" />
+                  <circle cx="250" cy="132" r="15" />
+                  <circle cx="244.2" cy="168.5" r="15" />
+                  <circle cx="227.5" cy="201.4" r="15" />
+                  <circle cx="201.4" cy="227.5" r="15" />
+                  <circle cx="168.5" cy="244.2" r="15" />
+                  <circle cx="132" cy="250" r="15" />
+                  <circle cx="95.5" cy="244.2" r="15" />
+                  <circle cx="62.6" cy="227.5" r="15" />
+                  <circle cx="36.5" cy="201.4" r="15" />
+                  <circle cx="19.8" cy="168.5" r="15" />
+                  <circle cx="14" cy="132" r="15" />
+                  <circle cx="19.8" cy="95.5" r="15" />
+                  <circle cx="36.5" cy="62.6" r="15" />
+                  <circle cx="62.6" cy="36.5" r="15" />
+                  <circle cx="95.5" cy="19.8" r="15" />
+                </g>
+                <!-- Cream inner border ring -->
+                <circle cx="132" cy="132" r="109" fill="#faf7ee" />
+                <circle cx="132" cy="132" r="103.5" fill="none" stroke="#173a27" stroke-width="2.6" />
+
+                <!-- Illustrated UK Outhouse Building Scene -->
+                <g clip-path="url(#outhouseClip)">
+                  <!-- Warm cream sky -->
+                  <rect x="26" y="26" width="212" height="212" fill="#fbf9f0" />
+                  <!-- Soft background hedge & trees -->
+                  <path d="M26 168 Q56 142 90 156 Q130 135 176 154 Q215 138 240 162 L240 238 L26 238 Z" fill="#a8c982" stroke="#253b2c" stroke-width="2" />
+                  <!-- Concrete foundation pad -->
+                  <polygon points="44,188 188,188 214,205 56,205" fill="#c7ccc7" stroke="#253b2c" stroke-width="2.2" stroke-linejoin="round" />
+                  <polygon points="56,205 214,205 214,215 56,215" fill="#9ea59f" stroke="#253b2c" stroke-width="2.2" stroke-linejoin="round" />
+
+                  <!-- UK Brick & Block Garden Outhouse Body -->
+                  <rect x="58" y="102" width="122" height="86" fill="#c97b56" stroke="#253b2c" stroke-width="2.4" />
+                  <!-- Subtle brick courses -->
+                  <g stroke="#8e4e33" stroke-width="1.4" opacity="0.72">
+                    <line x1="59" y1="114" x2="179" y2="114" />
+                    <line x1="59" y1="126" x2="179" y2="126" />
+                    <line x1="59" y1="138" x2="179" y2="138" />
+                    <line x1="59" y1="150" x2="179" y2="150" />
+                    <line x1="59" y1="162" x2="179" y2="162" />
+                    <line x1="59" y1="174" x2="179" y2="174" />
+                    <line x1="78" y1="102" x2="78" y2="114" />
+                    <line x1="154" y1="114" x2="154" y2="126" />
+                    <line x1="72" y1="126" x2="72" y2="138" />
+                    <line x1="162" y1="138" x2="162" y2="150" />
+                    <line x1="78" y1="150" x2="78" y2="162" />
+                    <line x1="158" y1="162" x2="158" y2="174" />
+                  </g>
+
+                  <!-- Modern Anthracite Bi-Fold / French Garden Room Doors -->
+                  <rect x="74" y="122" width="56" height="66" rx="2" fill="#3a4c47" stroke="#253b2c" stroke-width="2.2" />
+                  <rect x="79" y="127" width="21" height="54" fill="#cfe2e8" stroke="#253b2c" stroke-width="1.6" />
+                  <rect x="104" y="127" width="21" height="54" fill="#dcebf0" stroke="#253b2c" stroke-width="1.6" />
+                  <!-- Glass sheen -->
+                  <line x1="82" y1="145" x2="96" y2="131" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+                  <line x1="107" y1="152" x2="121" y2="138" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.7" />
+
+                  <!-- Side Window -->
+                  <rect x="140" y="126" width="28" height="28" rx="2" fill="#3a4c47" stroke="#253b2c" stroke-width="2.2" />
+                  <rect x="144" y="130" width="20" height="20" fill="#d8e8ee" stroke="#253b2c" stroke-width="1.5" />
+                  <line x1="154" y1="130" x2="154" y2="150" stroke="#3a4c47" stroke-width="1.8" />
+
+                  <!-- Pitched Slate Roof & Fascia -->
+                  <polygon points="48,104 119,62 190,104" fill="#51665d" stroke="#253b2c" stroke-width="2.5" stroke-linejoin="round" />
+                  <line x1="72" y1="90" x2="166" y2="90" stroke="#394a43" stroke-width="1.8" />
+                  <line x1="92" y1="78" x2="146" y2="78" stroke="#394a43" stroke-width="1.8" />
+                  <rect x="52" y="100" width="134" height="7" fill="#384740" stroke="#253b2c" stroke-width="2" />
+
+                  <!-- Builder Laying Corner Blocks with Yellow Hard Hat & Trowel -->
+                  <g transform="translate(166,118)">
+                    <!-- Legs -->
+                    <path d="M18 52 L14 78 L24 78 L26 56 L30 78 L39 78 L34 52 Z" fill="#4f6b7a" stroke="#253b2c" stroke-width="2" stroke-linejoin="round" />
+                    <!-- Boots -->
+                    <rect x="11" y="76" width="14" height="7" rx="3" fill="#5c4230" stroke="#253b2c" stroke-width="1.8" />
+                    <rect x="28" y="76" width="14" height="7" rx="3" fill="#5c4230" stroke="#253b2c" stroke-width="1.8" />
+                    <!-- Torso (hi-vis vest over green shirt matching Concrete badge) -->
+                    <rect x="16" y="27" width="21" height="27" rx="5" fill="#d7df63" stroke="#253b2c" stroke-width="2" />
+                    <line x1="17" y1="42" x2="36" y2="42" stroke="#f5f8d8" stroke-width="2.5" />
+                    <!-- Arm holding trowel -->
+                    <path d="M18 32 L4 44 L9 49 L21 39" fill="#5c8254" stroke="#253b2c" stroke-width="2" stroke-linejoin="round" />
+                    <!-- Trowel -->
+                    <polygon points="-7,46 5,41 3,52" fill="#d4dade" stroke="#253b2c" stroke-width="1.8" />
+                    <!-- Head -->
+                    <circle cx="26" cy="17" r="9.5" fill="#e8be96" stroke="#253b2c" stroke-width="2" />
+                    <!-- Yellow Hard Hat -->
+                    <path d="M15 15 Q26 2 37 15 Z" fill="#f0c14b" stroke="#253b2c" stroke-width="2" />
+                    <line x1="13" y1="15" x2="39" y2="15" stroke="#253b2c" stroke-width="2.2" stroke-linecap="round" />
+                  </g>
+
+                  <!-- Stack of spare concrete blocks on right foreground -->
+                  <rect x="168" y="191" width="22" height="10" fill="#d4d8d2" stroke="#253b2c" stroke-width="1.8" />
+                  <rect x="172" y="181" width="22" height="10" fill="#e0e4de" stroke="#253b2c" stroke-width="1.8" />
+                </g>
+              </svg>
+            </span>
+            <span class="badge-title">Outhouse<br />Building</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPDATED BACK CARD PREVIEW -->
+  <div class="card-stage">
+    <div class="card-label">Back Side — Updated With "Outhouse Building" &amp; www.greengardencons.co.uk</div>
+    <div class="biz-back">
+      <div class="back-top">
+        <div class="back-brand">
+          <svg class="back-brand__mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="19" r="10" fill="#3a8948" />
+            <circle cx="17" cy="22" r="7" fill="#2a723b" />
+            <circle cx="31" cy="22" r="7" fill="#52a95f" />
+            <circle cx="24" cy="13" r="6" fill="#70c476" />
+            <path d="M24 23v14M24 29l-4-3M24 30l4-3" stroke="#173a27" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M12 39 Q24 35 36 39" stroke="#173a27" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="back-brand__title">GREEN GARDEN</div>
+            <div class="back-brand__sub">CONSTRUCTION LTD</div>
+          </div>
+        </div>
+        <div class="back-wave">RELIABLE OUTDOOR &amp; CONSTRUCTION SERVICES</div>
+      </div>
+
+      <div class="back-cols">
+        <div>
+          <div class="ribbon-head">OUR SERVICES</div>
+          <ul class="service-list">
+            <li>FENCING INSTALLATION</li>
+            <li>SLABBING &amp; PAVING</li>
+            <li>CONCRETE WORK</li>
+            <li>TREE TRIMMING &amp; GARDEN CARE</li>
+            <li>OUTHOUSE BUILDING</li>
+          </ul>
+          <div class="prop-line">Proprietor: Shafiq &nbsp;•&nbsp; Available 24/7</div>
+        </div>
+
+        <div>
+          <div class="ribbon-head">SERVING AREAS</div>
+          <div class="areas-grid">
+            <span>Luton</span>
+            <span>Harpenden</span>
+            <span>Dunstable</span>
+            <span>St Albans</span>
+            <span>Houghton Regis</span>
+            <span>Hitchin</span>
+          </div>
+          <div class="back-cta">
+            <div class="book-pill">BOOK<br />NOW <span>›</span></div>
+            <div class="contact-stack">
+              <div class="contact-phone">📞 07440 665880</div>
+              <div class="contact-web">www.greengardencons.co.uk</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="note">
+    Tap the buttons above to compare the <strong>3 + 2 staggered layout</strong> (like your reference card) vs. the
+    <strong>5-in-a-row layout</strong>. Both use your exact Design 1 badges + the new custom <strong>Outhouse Building</strong> badge!
+  </p>
+
+  <script>
+    const frontCard = document.getElementById("frontCard");
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        frontCard.classList.toggle("layout-single", btn.dataset.layout === "single");
+      });
+    });
+  </script>
+</body>
+</html>
