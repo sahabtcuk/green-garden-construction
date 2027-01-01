@@ -303,11 +303,39 @@
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 5px;
-      font-size: clamp(0.68rem, 2.05vw, 1.3rem);
+      gap: 4px;
+      font-size: clamp(0.58rem, 1.65vw, 1.04rem);
       font-weight: 800;
       color: var(--forest);
       letter-spacing: -0.01em;
+    }
+
+    .phone-line + .phone-line {
+      margin-top: 3px;
+    }
+
+    .phone-badge--wa {
+      background: #1ea851;
+    }
+
+    .phone-tag {
+      font-size: clamp(0.34rem, 0.85vw, 0.54rem);
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 999px;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .phone-tag--wa {
+      background: #1ea851;
+      color: #ffffff;
+    }
+
+    .phone-tag--call {
+      background: #e4f0e6;
+      color: var(--forest);
+      border: 1px solid var(--forest);
     }
 
     .phone-badge {
@@ -520,12 +548,22 @@
             <div class="book-ribbon">BOOK<br />NOW <span class="chev">›</span></div>
             <div class="contact-details">
               <div class="phone-line">
+                <span class="phone-badge phone-badge--wa" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42Zm-8.46 18.31h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.84 9.84 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.45-4.43 9.88-9.84 9.88Zm5.42-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.06 2.88 1.21 3.08.15.2 2.09 3.19 5.06 4.47.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                  </svg>
+                </span>
+                <span>07440 665880</span>
+                <span class="phone-tag phone-tag--wa">WhatsApp</span>
+              </div>
+              <div class="phone-line">
                 <span class="phone-badge" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2Z" />
                   </svg>
                 </span>
-                <span>07440 665880</span>
+                <span>07932 659020</span>
+                <span class="phone-tag phone-tag--call">Call Only</span>
               </div>
               <div class="web-line">www.greengardencons.co.uk</div>
             </div>
